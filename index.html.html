@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista Hotel - Card View</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f2f5;
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        #search {
+            display: block;
+            margin: 0 auto 20px auto;
+            padding: 10px;
+            width: 50%;
+            font-size: 16px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .card {
+            background-color: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            padding: 20px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            text-align: center;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+        .hotel-name {
+            font-size: 18px;
+            font-weight: bold;
+            color: #4CAF50;
+            margin-bottom: 10px;
+        }
+        .hotel-address {
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 10px;
+        }
+        .hotel-link a {
+            text-decoration: none;
+            color: #fff;
+            background-color: #4CAF50;
+            padding: 8px 12px;
+            border-radius: 5px;
+            transition: background-color 0.2s;
+        }
+        .hotel-link a:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <h1>Lista Hotel</h1>
+    <input type="text" id="search" placeholder="Cerca hotel...">
+
+    <div class="card-container" id="hotel-cards">
+        <!-- Card hotel generate da JavaScript -->
+    </div>
+
+    <script>
+        const hotels = [
+            {name: "Colonna Palace Hotel", address: "Piazza di Montecitorio, 12", link: "https://www.hotelcolonnapalace.com/it/"},
+            {name: "Hotel Vite 21", address: "Via delle Tre Madonne, 20", link: "https://namanhotellerie.com/it/"},
+            {name: "Mood 44", address: "Vicolo della Torretta, 44", link: "https://www.mood44.com/"},
+            {name: "Trevi & Pantheon Luxury", address: "Via di Pietra, 84", link: "https://trevi-pantheon-luxury-rooms-rome.hotelmix.it/"},
+            {name: "Hotel 55 Fifty Five", address: "Via della Vite, 13", link: "https://www.hotelfiftyfive.com/"},
+            {name: "Locanda Piazza del Parlamento", address: "Via dei prefetti, 46", link: "https://locandapiazzaparlamentoroma.com/"},
+            {name: "Dulcis Inn Pantheon", address: "Via della Scrofa, 41", link: "https://maps.app.goo.gl/kYLW6JLezPqP84CU9"},
+            {name: "Hotel Pace Helvezia", address: "Via IV Novembre, 104", link: "https://www.hotelpacehelveziaroma.it/"}
+        ];
+
+        const cardContainer = document.getElementById('hotel-cards');
+        const searchInput = document.getElementById('search');
+
+        function displayCards(list) {
+            cardContainer.innerHTML = '';
+            list.forEach(hotel => {
+                const card = document.createElement('div');
+                card.className = 'card';
+
+                const name = document.createElement('div');
+                name.className = 'hotel-name';
+                name.textContent = hotel.name;
+
+                const address = document.createElement('div');
+                address.className = 'hotel-address';
+                address.textContent = hotel.address;
+
+                const linkDiv = document.createElement('div');
+                linkDiv.className = 'hotel-link';
+                const link = document.createElement('a');
+                link.href = hotel.link;
+                link.target = '_blank';
+                link.textContent = 'Vai al sito';
+                linkDiv.appendChild(link);
+
+                card.appendChild(name);
+                card.appendChild(address);
+                card.appendChild(linkDiv);
+                cardContainer.appendChild(card);
+            });
+        }
+
+        displayCards(hotels);
+
+        searchInput.addEventListener('input', () => {
+            const query = searchInput.value.toLowerCase();
+            const filtered = hotels.filter(hotel => hotel.name.toLowerCase().includes(query) || hotel.address.toLowerCase().includes(query));
+            displayCards(filtered);
+        });
+    </script>
+</body>
+</html>
